@@ -1,10 +1,16 @@
+import type { Message as DiscordMessage } from "discord.js";
+import type { SocialType } from "./client.js";
+
 export interface CommandContext {
-    // reply: 
+    message: DiscordMessage,
+    socialType: SocialType
 }
 
-type CommandHandlers = (x: number, y: number) => number;
+type CommandHandlers = (context: CommandContext) => Promise<void>;
 
 export interface Commands {
     name: string,
-    description: string
+    description: string,
+
+    handler: CommandHandlers
 }
