@@ -1,0 +1,33 @@
+{
+  "name": "@nekodev123/botjs",
+  "version": "1.0.0",
+  "description": "様々なSNSのBotを一つのコードで実装できます。",
+  "keywords": [],
+  "homepage": "https://github.com/NukoServer-Dev/BotJS#readme",
+  "bugs": {
+    "url": "https://github.com/NukoServer-Dev/BotJS/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NukoServer-Dev/BotJS.git"
+  },
+  "license": "ISC",
+  "author": "nekodev123",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
