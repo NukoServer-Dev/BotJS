@@ -1,7 +1,7 @@
 import type { Message } from "discord.js";
 import type { BotJS } from "../index.js";
-import { ClientNotFoundError } from "../types/client.js";
 import type { CommandContext } from "../types/command.js";
+import { ClientNotFoundError } from "../error/client.js";
 
 export async function processMessageCommand(client: BotJS, message: Message, prefix: string) {
     const commands = message.content.slice(prefix.length).split(" ")
@@ -14,10 +14,11 @@ export async function processMessageCommand(client: BotJS, message: Message, pre
         message: message,
         socialType: "discord"
     }
-    
+
     for (const command of client.commands) {
-        if (command.name == commands[1]) {
-            await command.handler(context)
+        if (command.name == commands[0]) {
+            if (!command.handler) return;
+            await command.handler(context, commands.slice(1))
         }
     }
 }

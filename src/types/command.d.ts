@@ -6,11 +6,11 @@ export interface CommandContext {
     socialType: SocialType
 }
 
-type CommandHandlers = (context: CommandContext) => Promise<void>;
+type CommandHandlers = (context: CommandContext, args: string[]) => Promise<void>;
 
 export interface Commands {
     name: string,
-    description: string,
+    description?: string,
 
-    handler: CommandHandlers
+    handler?: CommandHandlers
 }

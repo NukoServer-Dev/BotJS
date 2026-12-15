@@ -1,7 +1,8 @@
-import type { Client as DiscordClient, Message } from "discord.js";
-import { type SocialType, type DiscordClientOptions, ClientNotFoundError } from "./types/client.js";
-import type { Commands } from "./types/command.js";
+import type { Client as DiscordClient } from "discord.js";
+import type { SocialType, DiscordClientOptions } from "./types/client.js";
+import type { CommandHandlers, Commands } from "./types/command.js";
 import { messageCommand as DiscordMessageCommand } from "./discord/commandEvent.js";
+import { ClientNotFoundError, NotAllowSocialTypeError } from "./error/client.js";
 
 export class BotJS {
     allowSocialTypes: SocialType[]
@@ -23,12 +24,22 @@ export class BotJS {
         }
     }
     
-    command() {
-        this.commands.push()
+    command(name: string, handler: CommandHandlers, options?: Commands) {
+        if (!options) {
+            options = {
+                name: name,
+                handler: handler
+            }
+        } else {
+            options.name = name
+            options.handler = handler
+        }
+        this.commands.push(options)
     }
 
     async login(socialType: SocialType, token: string) {
         if (!this.allowSocialTypes.includes(socialType)) {
+            throw new NotAllowSocialTypeError("そのSNSは許可されていません: " + socialType)
             return;
         }
 
@@ -36,6 +47,8 @@ export class BotJS {
             if (!this.discordClient) {
                 throw new ClientNotFoundError("discordクライアントが読み込まれていません。")
             }
+
+            console.log(this.useSlashCommands)
 
             if (!this.useSlashCommands) {
                 await DiscordMessageCommand(this)

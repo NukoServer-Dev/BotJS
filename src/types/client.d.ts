@@ -12,10 +12,3 @@ export interface DiscordClientOptions extends ClientOptions {
     client: Client,
     useSlashCommands?: boolean
 }
-
-class ClientNotFoundError extends Error {
-    constructor(message: string) {
-        super(message);
-        this.name = "ClientNotFoundError";
-    }
-}
