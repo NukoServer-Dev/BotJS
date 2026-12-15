@@ -10,6 +10,6 @@ export interface ClientOptions {
 
     useSlashCommands?: boolean
 
-    discordClient: DiscordClient,
-    fluxerClient: FluxerClient
+    discordClient?: DiscordClient,
+    fluxerClient?: FluxerClient
 }
