@@ -27,6 +27,18 @@ botClient.command("ping", async (context, args) => {
     }
 })
 
+botClient.command("discord", async (context, args) => {
+    await context.message.reply(`[Discord版] discord専用コマンド!`)
+}, {
+    allowSocialType: ["discord"]
+})
+
+botClient.command("fluxer", async (context, args) => {
+    await context.message.reply(`[Fluxer版] fluxer専用コマンド!`)
+}, {
+    allowSocialType: ["fluxer"]
+})
+
 if (process.env.BOT_TYPE == "discord") {
     const discordClient = new DiscordClient({
         intents: [GatewayIntentBits.MessageContent, GatewayIntentBits.GuildMessages, GatewayIntentBits.Guilds]
