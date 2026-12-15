@@ -17,6 +17,8 @@ export async function processMessageCommand(client: BotJS, message: Message, pre
 
     for (const command of client.commands) {
         if (command.name == commands[0]) {
+            if (!command.allowSocialType.includes("discord")) continue;
+
             if (!command.handler) return;
             await command.handler(context, commands.slice(1))
         }

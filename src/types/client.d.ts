@@ -1,14 +1,15 @@
-import type { Client } from "discord.js"
+import type { Client as FluxerClient } from "@fluxerjs/core"
+import type { Client as DiscordClient } from "discord.js"
 
 export type SocialType = "discord" | "fluxer"
 
 export interface ClientOptions {
     allowSocialTypes: SocialType[],
 
-    commandPrefix: string[]
-}
+    commandPrefix: string[],
 
-export interface DiscordClientOptions extends ClientOptions {
-    client: Client,
     useSlashCommands?: boolean
+
+    discordClient: DiscordClient,
+    fluxerClient: FluxerClient
 }
