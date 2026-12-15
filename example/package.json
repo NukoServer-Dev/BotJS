@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "link": "npm link @nekodev123/botjs"
   },
   "keywords": [],
   "author": "",
