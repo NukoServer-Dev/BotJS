@@ -27,16 +27,12 @@ botClient.command("ping", async (context, args) => {
     }
 })
 
-botClient.command("discord", async (context, args) => {
-    await context.message.reply(`[Discord版] discord専用コマンド!`)
-}, {
-    allowSocialType: ["discord"]
-})
-
-botClient.command("fluxer", async (context, args) => {
-    await context.message.reply(`[Fluxer版] fluxer専用コマンド!`)
-}, {
-    allowSocialType: ["fluxer"]
+botClient.on("messageCreate", async (message) => {
+    if (message.author.bot) return;
+    
+    if (message.content == "こんにちは") {
+        await message.reply("こんにちは！")
+    }
 })
 
 if (process.env.BOT_TYPE == "discord") {
