@@ -7,17 +7,25 @@ config();
 
 const botClient = new BotJS({
     allowSocialTypes: ["discord", "fluxer"],
-    useSlashCommands: false,
+    useSlashCommands: true,
     commandPrefix: ["!", "?"]
 })
 
-botClient.command("test", async (context, args) => {
+botClient.command("test", async (context) => {
+    const args = context.options.args
+
     if (context.socialType == "discord") {
         await context.message.reply(`[Discord版] テストOK!\n引数: ${args}`)
     } else if (context.socialType == "fluxer") {
         await context.message.reply(`[Fluxer版] テストOK!\n引数: ${args}`)
     }
-})
+}, {
+  description: "テストをします。",
+  options: [
+    { name: "args", description: "引数", type: "string", required: false }
+  ],
+  allowSocialType: ["discord", "fluxer"]
+});
 
 botClient.command("ping", async (context, args) => {
     if (context.socialType == "discord") {
@@ -25,7 +33,11 @@ botClient.command("ping", async (context, args) => {
     } else if (context.socialType == "fluxer") {
         await context.message.reply(`[Fluxer版] Pong!`)
     }
-})
+}, {
+  description: "Pingを測定します。",
+  options: [],
+  allowSocialType: ["discord", "fluxer"]
+});
 
 botClient.on("messageCreate", async (message) => {
     if (message.author.bot) return;

@@ -3,15 +3,16 @@ import type { ClientOptions, SocialType } from "./types/client.js";
 import type { CommandHandlers, Commands } from "./types/command.js";
 import type { EventHandler, EventListenerOptions } from "./types/event.js";
 
-import { messageCommand as DiscordMessageCommand } from "./discord/commandEvent.js";
+import { messageCommand as DiscordMessageCommand, slashCommand as DiscordSlashCommand } from "./discord/commandEvent.js";
 import { messageCommand as FluxerMessageCommand } from "./fluxer/commandEvent.js";
 
 import { ClientNotFoundError, NotAllowSocialTypeError } from "./error/client.js";
 import type { Client as FluxerClient } from "@fluxerjs/core";
 
 export type { ClientOptions, SocialType } from "./types/client.js";
-export type { CommandContext, CommandHandlers, Commands } from "./types/command.js";
+export type { CommandContext, CommandHandlers, Commands, CommandSource, CommandOption, CommandOptionType, CommandOptionChoice, CommandOptionValue } from "./types/command.js";
 export type { EventHandler, EventListenerOptions, EventContext } from "./types/event.js";
+
 
 type AnyClient = {
     on: (event: string, listener: (...args: any[]) => void) => any;
@@ -154,6 +155,9 @@ export class BotJS {
         }
     }
 
+    /**
+     * イベントを登録する
+     */
     on(event: string, handler: EventHandler, options?: EventListenerOptions): () => void {
         const stored: StoredListener = {
             event,
@@ -169,6 +173,9 @@ export class BotJS {
         return () => this._removeStoredListener(stored);
     }
 
+    /**
+     * Register a one-time event listener. It is removed after the first invocation on any selected platform.
+     */
     once(event: string, handler: EventHandler, options?: EventListenerOptions): () => void {
         const stored: StoredListener = {
             event,
@@ -184,6 +191,9 @@ export class BotJS {
         return () => this._removeStoredListener(stored);
     }
 
+    /**
+     * イベント登録を無効化
+     */
     off(event: string, handler: EventHandler, options?: EventListenerOptions): void {
         const targets = this._resolveTargetSocialTypes(options);
         const matches = this._listeners.filter((l) =>
@@ -207,7 +217,9 @@ export class BotJS {
                 throw new ClientNotFoundError("discordクライアントが読み込まれていません。")
             }
 
-            if (!this.useSlashCommands) {
+            if (this.useSlashCommands) {
+                await DiscordSlashCommand(this)
+            } else {
                 await DiscordMessageCommand(this)
             }
 
@@ -223,3 +235,4 @@ export class BotJS {
         }
     }
 }
+

@@ -4,15 +4,19 @@ import { ClientNotFoundError } from "../error/client.js";
 import type { Message } from "@fluxerjs/core";
 
 export async function processMessageCommand(client: BotJS, message: Message, prefix: string) {
-    const commands = message.content.slice(prefix.length).split(" ")
+    const commands = message.content.slice(prefix.length).trim().split(/\s+/).filter(Boolean)
     if (commands.length < 1) {
         console.log("コマンドが見つかりません。" + commands)
         return;
     }
 
+    const args = commands.slice(1);
     const context: CommandContext = {
         message: message,
-        socialType: "fluxer"
+        source: "message",
+        socialType: "fluxer",
+        args,
+        options: {},
     }
 
     for (const command of client.commands) {
@@ -20,7 +24,7 @@ export async function processMessageCommand(client: BotJS, message: Message, pre
             if (!command.allowSocialType.includes("fluxer")) continue;
 
             if (!command.handler) return;
-            await command.handler(context, commands.slice(1))
+            await command.handler(context, args)
         }
     }
 }
