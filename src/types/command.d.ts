@@ -32,7 +32,12 @@ export interface CommandOption {
     maxLength?: number;
 }
 
-export type CommandOptionValue = string | number | boolean | undefined;
+export type CommandOptionValue =
+    | string
+    | number
+    | boolean
+    | { id: string; type?: string; raw?: string; username?: string; url?: string; name?: string }
+    | undefined;
 
 export interface CommandContext {
     /** Message object for message commands, or the interaction for Discord slash commands. */
@@ -43,7 +48,7 @@ export interface CommandContext {
     socialType: SocialType,
     /** Positional/raw args (message args, or slash option values as strings). */
     args: string[],
-    /** Named option values keyed by option name (mainly for slash commands). */
+    /** Named option values keyed by option name (parsed/coerced when schema/options are provided). */
     options: Record<string, CommandOptionValue>,
 }
 

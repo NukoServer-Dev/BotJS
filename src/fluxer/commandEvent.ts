@@ -2,29 +2,34 @@ import type { BotJS } from "../index.js";
 import type { CommandContext } from "../types/command.js";
 import { ClientNotFoundError } from "../error/client.js";
 import type { Message } from "@fluxerjs/core";
+import { parseCommandInput, tokenizeArgs } from "../utils/commandOptions.js";
 
 export async function processMessageCommand(client: BotJS, message: Message, prefix: string) {
-    const commands = message.content.slice(prefix.length).trim().split(/\s+/).filter(Boolean)
-    if (commands.length < 1) {
-        console.log("コマンドが見つかりません。" + commands)
+    const raw = message.content.slice(prefix.length).trim();
+    const tokens = tokenizeArgs(raw);
+    if (tokens.length < 1) {
+        console.log("コマンドが見つかりません。" + tokens)
         return;
     }
 
-    const args = commands.slice(1);
-    const context: CommandContext = {
-        message: message,
-        source: "message",
-        socialType: "fluxer",
-        args,
-        options: {},
-    }
+    const commandName = tokens[0]!;
+    const rawArgs = tokens.slice(1);
 
     for (const command of client.commands) {
-        if (command.name == commands[0]) {
+        if (command.name == commandName) {
             if (!command.allowSocialType.includes("fluxer")) continue;
-
             if (!command.handler) return;
-            await command.handler(context, args)
+
+            const parsed = parseCommandInput(rawArgs, command.options);
+            const context: CommandContext = {
+                message: message,
+                source: "message",
+                socialType: "fluxer",
+                args: parsed.args,
+                options: parsed.options,
+            };
+
+            await command.handler(context, parsed.args)
         }
     }
 }
