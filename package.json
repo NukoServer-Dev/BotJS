@@ -1,6 +1,6 @@
 {
   "name": "@nekodev123/botjs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "様々なSNSのBotを一つのコードで実装できます。",
   "keywords": [],
   "homepage": "https://github.com/NukoServer-Dev/BotJS#readme",
@@ -20,6 +20,7 @@
       "default": "./dist/index.js"
     }
   },
+  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsc",
     "prepublishOnly": "npm run build",
