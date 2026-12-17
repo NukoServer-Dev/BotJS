@@ -8,7 +8,8 @@ export interface ClientOptions {
 
     commandPrefix: string[],
 
-    useSlashCommands?: boolean
+    useSlashCommands?: boolean,
+    autoSyncSlashCommands?: boolean,
 
     discordClient?: DiscordClient,
     fluxerClient?: FluxerClient

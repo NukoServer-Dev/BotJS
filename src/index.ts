@@ -31,6 +31,7 @@ type StoredListener = {
 export class BotJS {
     allowSocialTypes: SocialType[]
     useSlashCommands: boolean = false
+    autoSyncSlashCommands: boolean = true
 
     commandPrefix: string[]
 
@@ -46,6 +47,7 @@ export class BotJS {
 
         if (this.allowSocialTypes.includes("discord")) {
             this.useSlashCommands = options.useSlashCommands ?? false
+            this.autoSyncSlashCommands = options.autoSyncSlashCommands ?? true
             if (options.discordClient) this.discordClient = options.discordClient
         }
 

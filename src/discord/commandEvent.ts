@@ -238,13 +238,14 @@ export async function slashCommand(client: BotJS) {
         await client.discordClient.application.commands.set(body as any);
     };
 
-    // Register when the client becomes ready. If it's already ready, register immediately.
-    if (client.discordClient.isReady()) {
-        await register();
-    } else {
-        client.discordClient.once(Events.ClientReady, () => {
-            void register();
-        });
+    if (client.autoSyncSlashCommands) {
+        if (client.discordClient.isReady()) {
+            await register();
+        } else {
+            client.discordClient.once(Events.ClientReady, () => {
+                void register();
+            });
+        }
     }
 
     client.discordClient.on(Events.InteractionCreate, async (interaction) => {
